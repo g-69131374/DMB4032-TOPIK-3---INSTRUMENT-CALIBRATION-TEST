@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument Calibration Test | Week 7–11</title>
+<style>
+:root{--navy:#10243a;--blue:#176b87;--teal:#18a6a6;--gold:#f2b84b;--ink:#243447;--muted:#63758a;--paper:#f4f7fa;--line:#dce5ec;--white:#fff;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#10243a,#176b87);color:white;padding:38px 22px 30px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:#b9e7ee;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0}header p{max-width:780px;color:#e0edf3;margin:12px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:.82rem}
+nav{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #10243a0b}
+nav .wrap{display:flex;gap:7px;overflow:auto;padding-top:9px;padding-bottom:9px}nav a{white-space:nowrap;text-decoration:none;color:var(--navy);padding:8px 12px;border-radius:8px;font-size:.9rem;font-weight:650}nav a:hover{background:#e8f3f6}
+main{padding:26px 0 60px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #10243a08}
+h2{font-size:1.55rem;color:var(--navy);margin:0 0 12px}h3{font-size:1.12rem;color:var(--blue);margin:20px 0 7px}p{margin:8px 0}ul,ol{padding-left:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{background:#f1f7fa;border-radius:12px;padding:15px;border:1px solid #e0edf2}.tile b{display:block;color:var(--navy);font-size:1.05rem}
+.callout{border-left:4px solid var(--gold);background:#fff8e9;padding:13px 16px;border-radius:8px;margin:14px 0}.note{border-left:4px solid var(--teal);background:#eaf7f7;padding:13px 16px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#edf4f7;color:var(--navy)}
+.figure{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;text-align:center}.figure svg{width:100%;max-width:720px;height:auto}.caption{font-size:.85rem;color:var(--muted)}
+img{max-width:100%;border-radius:12px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}.photo-grid figure{margin:0;background:#f7fafc;border:1px solid var(--line);padding:9px;border-radius:12px}.photo-grid img{width:100%;height:165px;object-fit:cover}.photo-grid figcaption{font-size:.87rem;padding:6px 3px;color:#40566b}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0;background:#fff}summary{font-weight:700;color:var(--navy);cursor:pointer}
+.quiz-q{padding:15px 0;border-bottom:1px solid var(--line)}.quiz-q:last-child{border:0}.quiz-q p{font-weight:700}.quiz-q label{display:block;padding:6px 9px;border-radius:7px;cursor:pointer}.quiz-q label:hover{background:#f0f6f8}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.95rem}button:hover{filter:brightness(.94)}button.secondary{background:#e9f1f5;color:var(--navy)}.feedback{font-weight:650;margin-top:8px}.good{color:var(--green)}.bad{color:var(--red)}
+.progress{height:9px;background:#e6edf2;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--teal);width:0}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #bdcbd6;border-radius:8px;font:inherit}textarea{min-height:100px}
+footer{background:var(--navy);color:#d8e6ef;padding:24px;text-align:center;font-size:.88rem}
+@media print{nav,.no-print,button{display:none!important}body{background:white}.panel,.intro{box-shadow:none;break-inside:avoid}header{background:#fff;color:#111;padding:12px 0}header p,.eyebrow{color:#333}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Welding Technology • Diploma Vokasional</div>
+<h1>INSTRUMENT CALIBRATION</h1>
+<p>Nota pembelajaran interaktif • Minggu 7–11<br>Memahami standard, instrumen rujukan, proses penentukuran, penentukuran semula dan rekod.</p>
+<div class="pills"><span class="pill">3.1 Codes & Standards</span><span class="pill">3.2 Master Instruments</span><span class="pill">3.3 Purpose</span><span class="pill">3.4 Instruments</span><span class="pill">3.5 Re-calibration</span><span class="pill">3.6 Records</span></div>
+</div></header>
+<nav><div class="wrap">
+<a href="#hasil">Hasil pembelajaran</a><a href="#asas">Asas kalibrasi</a><a href="#standard">3.1 Standard</a><a href="#master">3.2 Master</a><a href="#tujuan">3.3 Tujuan</a><a href="#instrumen">3.4 Instrumen</a><a href="#ulang">3.5 Kalibrasi semula</a><a href="#rekod">3.6 Rekod</a><a href="#kuiz">Kuiz</a><a href="#latihan">Latihan</a>
+</div></nav>
+<main class="wrap">
+<section class="intro" id="hasil"><h2>Hasil pembelajaran</h2>
+Selepas mempelajari topik ini, pelajar dapat:
+<div class="grid">
+<div class="tile"><b>01 • Menjelaskan</b> kod, standard dan keperluan perundangan berkaitan pengesahan instrumen.</div>
+<div class="tile"><b>02 • Mengenal pasti</b> jenis instrumen piawai / master test instrument.</div>
+<div class="tile"><b>03 • Menghuraikan</b> tujuan dan kepentingan penentukuran.</div>
+<div class="tile"><b>04 • Memilih</b> instrumen yang perlu ditentukur serta menentukan keperluan penentukuran semula.</div>
+<div class="tile"><b>05 • Menyediakan</b> rekod penentukuran yang boleh dijejak dan diaudit.</div>
+</div></section>
+
+<section class="panel" id="asas"><h2>Asas penentukuran (Calibration)</h2>
+<p><b>Penentukuran</b> ialah aktiviti membandingkan bacaan sesuatu alat pengukuran dengan nilai rujukan daripada piawai yang mempunyai kebolehkesanan metrologi, di bawah keadaan tertentu. Perbandingan ini menentukan ralat / sisihan bacaan dan ketidakpastian pengukuran.</p>
+<div class="note"><b>Ingat:</b> Penentukuran tidak semestinya bermaksud alat dilaraskan. Kalibrasi menentukan prestasi; pelarasan (adjustment) mengubah alat supaya bacaannya lebih hampir kepada nilai rujukan. Selepas pelarasan, kalibrasi atau pengesahan semula mungkin diperlukan.</div>
+<h3>Istilah penting</h3>
+<table><tr><th>Istilah</th><th>Maksud</th><th>Contoh</th></tr>
+<tr><td>Calibration</td><td>Perbandingan bacaan alat dengan piawai rujukan untuk menentukan ralat dan ketidakpastian.</td><td>Banding bacaan multimeter dengan sumber voltan piawai.</td></tr>
+<tr><td>Verification</td><td>Bukti objektif bahawa keperluan yang ditetapkan telah dipenuhi.</td><td>Mengesahkan alat berada dalam had toleransi yang ditetapkan.</td></tr>
+<tr><td>Adjustment</td><td>Operasi mengubah sistem pengukuran supaya memberikan bacaan yang ditetapkan.</td><td>Melaras sifar alat.</td></tr>
+<tr><td>Traceability</td><td>Kebolehkesanan keputusan kepada rujukan melalui rantaian kalibrasi yang tidak terputus, setiap langkah mempunyai ketidakpastian.</td><td>Sijil makmal → piawai kebangsaan / SI.</td></tr>
+<tr><td>Accuracy / ketepatan</td><td>Keakraban hasil pengukuran kepada nilai benar / rujukan.</td><td>Bacaan 100.1 V bagi rujukan 100.0 V.</td></tr>
+<tr><td>Tolerance</td><td>Had penerimaan yang ditentukan oleh spesifikasi, proses atau kod.</td><td>Had ralat ±1% jika ditetapkan oleh prosedur.</td></tr></table>
+<h3>Aliran asas penentukuran</h3>
+<div class="figure"><svg viewBox="0 0 760 150" role="img" aria-label="Aliran proses penentukuran">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#176b87"/></marker></defs>
+<g font-family="Arial" font-size="14" text-anchor="middle"><rect x="8" y="35" width="130" height="70" rx="10" fill="#dff2f3" stroke="#18a6a6"/><text x="73" y="63">Kenal pasti</text><text x="73" y="83">alat & julat</text>
+<path d="M140 70H164" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="170" y="35" width="130" height="70" rx="10" fill="#e9f1f7" stroke="#176b87"/><text x="235" y="63">Semak</text><text x="235" y="83">keadaan alat</text>
+<path d="M302 70H326" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="332" y="35" width="130" height="70" rx="10" fill="#fff3d8" stroke="#d69b2d"/><text x="397" y="63">Banding</text><text x="397" y="83">dengan piawai</text>
+<path d="M464 70H488" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="494" y="35" width="115" height="70" rx="10" fill="#e9f1f7" stroke="#176b87"/><text x="551" y="63">Nilai</text><text x="551" y="83">ralat</text>
+<path d="M611 70H635" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="641" y="35" width="110" height="70" rx="10" fill="#dff4e9" stroke="#18794e"/><text x="696" y="63">Sijil &</text><text x="696" y="83">rekod</text></g></svg><div class="caption">Rajah 1. Urutan umum. Kaedah sebenar mengikut prosedur, jenis alat dan skop makmal.</div></div>
+</section>
+
+<section class="panel" id="standard"><h2>3.1 Kod, standard dan keperluan perundangan</h2>
+<p>Penentukuran hendaklah dirancang berdasarkan keperluan sistem kualiti, spesifikasi pengeluar, prosedur organisasi, kod industri dan peraturan yang terpakai. Tiada satu tempoh sah universal yang sesuai untuk semua alat.</p>
+<h3>Standard dan rujukan utama</h3>
+<table><tr><th>Rujukan</th><th>Fokus</th><th>Aplikasi dalam bengkel kimpalan</th></tr>
+<tr><td><b>ISO/IEC 17025</b></td><td>Kecekapan makmal pengujian dan kalibrasi; kebolehkesanan metrologi, ketidakpastian, kaedah dan pelaporan.</td><td>Memilih makmal kalibrasi yang kompeten dan skop akreditasi yang sesuai.</td></tr>
+<tr><td><b>ISO 10012</b></td><td>Sistem pengurusan pengukuran dan proses pengukuran.</td><td>Mengurus peralatan, pengesahan, rekod dan kawalan proses pengukuran.</td></tr>
+<tr><td><b>ISO 9001:2015, klausa 7.1.5</b></td><td>Sumber pemantauan dan pengukuran mesti sesuai serta dikekalkan supaya keputusan sah dan boleh dipercayai.</td><td>Organisasi menentukan kalibrasi / pengesahan pada sela tertentu atau sebelum digunakan, jika perlu.</td></tr>
+<tr><td><b>Akta Keselamatan dan Kesihatan Pekerjaan 1994 (Akta 514), termasuk pindaan 2022</b></td><td>Kerangka kewajipan keselamatan dan kesihatan pekerjaan.</td><td>Pengukuran yang berkaitan keselamatan perlu dikawal mengikut risiko, peraturan khusus dan prosedur tempat kerja.</td></tr>
+<tr><td><b>Peraturan khusus JKKP / DOSH</b></td><td>Keperluan bergantung pada jenis loji, peralatan dan aktiviti terkawal.</td><td>Contohnya peralatan tekanan / loji tertentu tertakluk kepada kehendak perundangan tersendiri; jangan anggap semua alat bengkel mempunyai tempoh sama.</td></tr></table>
+<div class="callout"><b>Penting tentang tempoh sah:</b> Tempoh kalibrasi ditentukan melalui gabungan arahan pengeluar, kekerapan penggunaan, kestabilan alat, sejarah keputusan kalibrasi, tahap risiko, ketepatan yang diperlukan, keperluan pelanggan / kod dan peraturan khusus. Tempoh 6 atau 12 bulan bukan peraturan automatik bagi semua instrumen.</div>
+<h3>Contoh penetapan sela kalibrasi</h3>
+<ul><li>Alat kritikal untuk keputusan penerimaan kimpalan: sela lebih terkawal dan semakan antara kalibrasi mungkin diperlukan.</li><li>Alat yang kerap digunakan, terdedah kepada hentakan, haba, habuk atau getaran: pertimbangkan sela lebih pendek.</li><li>Alat yang stabil dengan sejarah baik: sela boleh dinilai semula berdasarkan data dan prosedur terkawal.</li></ul>
+</section>
+
+<section class="panel" id="master"><h2>3.2 Jenis master test instrument</h2>
+<p><b>Master test instrument</b> ialah alat rujukan dengan prestasi metrologi yang diketahui dan sesuai untuk membandingkan atau mengesahkan alat kerja. Ia perlu mempunyai status kalibrasi yang sah, julat dan ketepatan yang sesuai, serta kebolehkesanan yang didokumenkan.</p>
+<div class="photo-grid">
+<figure><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80" alt="Peralatan pengukuran di makmal"><figcaption>Peralatan pengukuran dan pengujian di persekitaran teknikal.</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80" alt="Juruteknik memeriksa peralatan"><figcaption>Pemeriksaan peralatan oleh juruteknik.</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=80" alt="Peralatan ujian industri"><figcaption>Peralatan ujian dalam persekitaran industri.</figcaption></figure>
+</div>
+<table><tr><th>Master / rujukan</th><th>Kegunaan</th><th>Contoh aplikasi</th></tr>
+<tr><td>Multimeter piawai / calibrator elektrik</td><td>Rujukan voltan, arus, rintangan dan fungsi elektrik.</td><td>Mengesahkan multimeter bengkel.</td></tr>
+<tr><td>Voltage / current source</td><td>Menghasilkan nilai elektrik yang diketahui dan stabil.</td><td>Semakan meter voltan atau ammeter.</td></tr>
+<tr><td>Resistance decade box / standard resistor</td><td>Rintangan rujukan.</td><td>Semakan ohmmeter.</td></tr>
+<tr><td>Master pressure calibrator / dead-weight tester</td><td>Tekanan rujukan.</td><td>Kalibrasi pressure gauge atau pressure transmitter.</td></tr>
+<tr><td>Gauge block / slip gauge</td><td>Panjang atau dimensi rujukan.</td><td>Semakan vernier caliper dan micrometer.</td></tr>
+<tr><td>Master thermometer / dry-block calibrator</td><td>Suhu rujukan.</td><td>Semakan termometer atau sensor suhu.</td></tr>
+<tr><td>Force proving instrument / load cell standard</td><td>Daya atau beban rujukan.</td><td>Mesin ujian tegangan atau peralatan ujian mekanikal.</td></tr>
+<tr><td>Sound level calibrator</td><td>Paras bunyi akustik rujukan.</td><td>Semakan sound level meter.</td></tr></table>
+<div class="note">Master bukan sekadar alat yang lebih mahal. Ia mesti sesuai dari segi julat, resolusi, ketidakpastian dan status kalibrasi. Sebagai amalan, ketidakpastian rujukan perlu cukup kecil berbanding had toleransi alat yang diuji.</div>
+</section>
+
+<section class="panel" id="tujuan"><h2>3.3 Tujuan penentukuran instrumen</h2>
+<div class="grid">
+<div class="tile"><b>Ketepatan bacaan</b> Menentukan sejauh mana bacaan menghampiri nilai rujukan.</div>
+<div class="tile"><b>Kebolehpercayaan</b> Mengurangkan risiko keputusan pengukuran yang salah.</div>
+<div class="tile"><b>Kualiti produk</b> Memastikan parameter proses dan pemeriksaan berada dalam had yang ditetapkan.</div>
+<div class="tile"><b>Keselamatan</b> Menyokong keputusan pemantauan yang berkaitan keselamatan.</div>
+<div class="tile"><b>Pematuhan</b> Membantu memenuhi standard, kontrak, prosedur dan audit.</div>
+<div class="tile"><b>Kebolehkesanan</b> Membolehkan keputusan pengukuran dijejak kepada piawai rujukan.</div>
+</div>
+<h3>Contoh dalam kerja kimpalan</h3>
+<ul><li><b>Ammeter / voltmeter mesin kimpalan:</b> bacaan arus dan voltan yang menyimpang boleh menyebabkan parameter WPS tidak dipatuhi.</li><li><b>Vernier caliper / micrometer:</b> dimensi persediaan sambungan, ketebalan bahan atau saiz spesimen boleh tersalah ukur.</li><li><b>Temperature indicator:</b> suhu prapemanasan atau antara laluan mungkin tersalah direkod.</li><li><b>Pressure gauge:</b> bacaan tekanan gas atau sistem ujian boleh mengelirukan jika alat tidak tepat.</li><li><b>Torque wrench:</b> daya kilas pemasangan peralatan boleh berada di luar spesifikasi.</li></ul>
+</section>
+
+<section class="panel" id="instrumen"><h2>3.4 Instrumen yang lazim memerlukan kalibrasi</h2>
+<table><tr><th>Instrumen</th><th>Parameter</th><th>Contoh penggunaan</th><th>Semakan sebelum guna</th></tr>
+<tr><td>Digital multimeter</td><td>Voltan, arus, rintangan</td><td>Ujian elektrik dan penyelenggaraan mesin.</td><td>Keadaan probe, fius, bateri, julat dan status kalibrasi.</td></tr>
+<tr><td>Clamp meter</td><td>Arus elektrik</td><td>Pengukuran arus tanpa memutuskan litar.</td><td>Rahang, fungsi, julat dan status.</td></tr>
+<tr><td>Welding ammeter / voltmeter</td><td>Arus dan voltan kimpalan</td><td>Semakan parameter proses kimpalan.</td><td>Kabel sensor, sambungan dan status.</td></tr>
+<tr><td>Vernier caliper</td><td>Panjang / diameter / kedalaman</td><td>Dimensi bahan dan sambungan.</td><td>Sifar, permukaan rahang dan gelangsar.</td></tr>
+<tr><td>Outside micrometer</td><td>Ketebalan / diameter</td><td>Pengukuran ketebalan dengan resolusi lebih tinggi.</td><td>Permukaan ukur, ratchet dan sifar.</td></tr>
+<tr><td>Pressure gauge</td><td>Tekanan</td><td>Sistem gas atau ujian tekanan.</td><td>Kerosakan, kebocoran, julat dan sifar.</td></tr>
+<tr><td>Thermocouple / thermometer</td><td>Suhu</td><td>Preheat dan interpass temperature.</td><td>Probe, sambungan, julat dan respons.</td></tr>
+<tr><td>Stopwatch / timer</td><td>Masa</td><td>Ujian masa atau prosedur tertentu.</td><td>Bateri, fungsi mula/henti dan paparan.</td></tr>
+<tr><td>Hardness tester</td><td>Kekerasan</td><td>Ujian kekerasan bahan / kawasan kimpalan.</td><td>Indentor, blok rujukan dan prosedur.</td></tr>
+<tr><td>UT thickness gauge</td><td>Ketebalan ultrasonik</td><td>Pengukuran ketebalan bahan.</td><td>Probe, blok rujukan, couplant dan tetapan.</td></tr></table>
+<div class="callout"><b>Nota skop:</b> Tidak semua alat memerlukan sijil kalibrasi luaran pada sela yang sama. Organisasi perlu menentukan alat yang memberi kesan kepada kesahan keputusan, kemudian menetapkan kalibrasi, pengesahan fungsi, pemeriksaan antara atau kawalan lain yang sesuai.</div>
+</section>
+
+<section class="panel" id="ulang"><h2>3.5 Keadaan yang memerlukan kalibrasi semula sebelum tarikh luput</h2>
+<p>Tarikh luput pada label bukan satu-satunya pencetus tindakan. Alat mungkin perlu dikeluarkan daripada penggunaan dan dinilai semula lebih awal jika berlaku keadaan berikut:</p>
+<ol><li><b>Jatuh atau menerima hentakan:</b> boleh mengubah penjajaran atau bacaan.</li><li><b>Pembaikan atau penggantian komponen:</b> contohnya sensor, probe, papan elektronik atau mekanisme dalaman.</li><li><b>Bacaan meragukan / tidak konsisten:</b> gagal semakan sifar, semakan antara atau perbandingan dengan alat lain.</li><li><b>Terdedah kepada keadaan luar biasa:</b> suhu melampau, kelembapan, habuk, getaran atau beban berlebihan.</li><li><b>Keputusan di luar toleransi (OOT):</b> penilaian kesan terhadap ukuran terdahulu perlu dibuat.</li><li><b>Perubahan penggunaan:</b> alat digunakan pada julat atau ketepatan yang lebih kritikal daripada sebelumnya.</li><li><b>Keperluan pelanggan / kod / prosedur:</b> apabila ditetapkan secara khusus.</li></ol>
+<div class="note"><b>Tindakan apabila alat disyaki tidak tepat:</b> Labelkan “JANGAN GUNA” / kuarantin → maklumkan penyelia → rekod kejadian → hantar untuk penilaian atau kalibrasi → semak kesan terhadap keputusan terdahulu → lepaskan semula hanya selepas diluluskan.</div>
+<h3>Rajah keputusan ringkas</h3>
+<div class="figure"><svg viewBox="0 0 700 255" role="img" aria-label="Carta keputusan kalibrasi semula">
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#176b87"/></marker></defs>
+<g font-family="Arial" font-size="14" text-anchor="middle"><rect x="230" y="8" width="240" height="42" rx="9" fill="#e8f3f6" stroke="#176b87"/><text x="350" y="34">Alat menunjukkan bacaan meragukan?</text><path d="M350 50V78" stroke="#176b87" stroke-width="2" marker-end="url(#ar2)"/><path d="M350 78L465 118L350 158L235 118Z" fill="#fff3d8" stroke="#d69b2d"/><text x="350" y="114">Ya / Tidak</text><text x="350" y="132" font-size="11">Nilai keadaan alat</text><path d="M235 118H110V183" stroke="#176b87" stroke-width="2" marker-end="url(#ar2)" fill="none"/><text x="150" y="108" fill="#18794e">Tidak</text><rect x="15" y="185" width="190" height="55" rx="9" fill="#e5f4eb" stroke="#18794e"/><text x="110" y="207">Terus guna mengikut</text><text x="110" y="225">jadual terkawal</text><path d="M465 118H590V183" stroke="#176b87" stroke-width="2" marker-end="url(#ar2)" fill="none"/><text x="535" y="108" fill="#b42318">Ya</text><rect x="495" y="185" width="190" height="55" rx="9" fill="#fdebea" stroke="#b42318"/><text x="590" y="207">Kuarantin, siasat</text><text x="590" y="225">dan kalibrasi semula</text></g></svg><div class="caption">Rajah 2. Carta keputusan ilustratif; ikut prosedur kawalan alat organisasi.</div></div>
+</section>
+
+<section class="panel" id="rekod"><h2>3.6 Penyimpanan rekod kalibrasi</h2>
+<p>Rekod mesti membuktikan identiti alat, status kalibrasi, keputusan, kebolehkesanan dan tindakan susulan. Rekod hendaklah mudah dicari, dilindungi daripada perubahan tanpa kebenaran dan disimpan mengikut tempoh yang ditetapkan organisasi, pelanggan atau peraturan.</p>
+<h3>Maklumat minimum yang wajar direkodkan</h3>
+<table><tr><th>Maklumat</th><th>Tujuan</th></tr>
+<tr><td>ID / nombor siri / nama alat</td><td>Mengenal pasti alat secara unik.</td></tr>
+<tr><td>Pengilang, model, julat dan resolusi</td><td>Menentukan spesifikasi dan kesesuaian.</td></tr>
+<tr><td>Lokasi / pemilik / jabatan</td><td>Mengetahui lokasi dan pihak bertanggungjawab.</td></tr>
+<tr><td>Tarikh kalibrasi dan tarikh kalibrasi seterusnya</td><td>Mengawal jadual dan status.</td></tr>
+<tr><td>Makmal, nombor sijil dan skop</td><td>Mengesan pihak yang menjalankan kalibrasi.</td></tr>
+<tr><td>Piawai rujukan dan status kebolehkesanan</td><td>Menyokong kesahihan keputusan.</td></tr>
+<tr><td>Keputusan, ralat, ketidakpastian dan status lulus/gagal</td><td>Menilai kesesuaian alat untuk kegunaan.</td></tr>
+<tr><td>Pelarasan / pembaikan / tindakan susulan</td><td>Merekod perubahan dan keputusan selepas tindakan.</td></tr>
+<tr><td>Nama / tandatangan / kelulusan</td><td>Menunjukkan tanggungjawab dan pengesahan.</td></tr></table>
+<h3>Contoh label status kalibrasi</h3>
+<div class="grid"><div class="tile"><b>HIJAU • SAH</b>Alat diluluskan untuk kegunaan dalam julat dan syarat yang ditetapkan.</div><div class="tile"><b>KUNING • TERHAD</b>Hanya boleh digunakan dalam julat / keadaan yang dinyatakan.</div><div class="tile"><b>MERAH • JANGAN GUNA</b>Luput, rosak, gagal atau status tidak diketahui.</div></div>
+<h3>Contoh rekod ringkas (latihan)</h3>
+<table><tr><th>Medan</th><th>Contoh data</th></tr><tr><td>Nama alat</td><td>Digital multimeter</td></tr><tr><td>ID alat</td><td>EL-MTR-014</td></tr><tr><td>Julat digunakan</td><td>0–600 V DC</td></tr><tr><td>Tarikh kalibrasi</td><td>10/02/2026</td></tr><tr><td>Tarikh seterusnya</td><td>10/02/2027 (contoh sela organisasi, bukan tempoh wajib)</td></tr><tr><td>No. sijil</td><td>CAL-2026-014</td></tr><tr><td>Keputusan</td><td>Memenuhi toleransi yang ditetapkan (andaian latihan)</td></tr><tr><td>Status</td><td>SAH – tertakluk kepada julat yang dinyatakan</td></tr></table>
+<div class="callout">Sijil kalibrasi tidak secara automatik menyatakan alat “lulus”. Pengguna perlu membandingkan keputusan dengan kriteria penerimaan yang telah ditetapkan. Semak juga sama ada keputusan sebelum pelarasan atau selepas pelarasan dilaporkan.</div>
+</section>
+
+<section class="panel" id="kuiz"><h2>Kuiz interaktif</h2><p>Pilih satu jawapan bagi setiap soalan, kemudian tekan <b>Semak jawapan</b>.</p>
+<form id="quizForm">
+<div class="quiz-q"><p>1. Apakah maksud utama penentukuran?</p><label><input type="radio" name="q1" value="a"> Membersihkan alat pengukuran</label><label><input type="radio" name="q1" value="b"> Membandingkan bacaan alat dengan nilai rujukan</label><label><input type="radio" name="q1" value="c"> Menukar unit ukuran</label><div class="feedback" id="f1"></div></div>
+<div class="quiz-q"><p>2. Standard manakah berkaitan kecekapan makmal pengujian dan kalibrasi?</p><label><input type="radio" name="q2" value="a"> ISO/IEC 17025</label><label><input type="radio" name="q2" value="b"> ISO 14001 sahaja</label><label><input type="radio" name="q2" value="c"> AWS A2.4</label><div class="feedback" id="f2"></div></div>
+<div class="quiz-q"><p>3. Apakah tindakan sesuai jika multimeter terjatuh dan bacaan diragui?</p><label><input type="radio" name="q3" value="a"> Terus digunakan sehingga tarikh luput</label><label><input type="radio" name="q3" value="b"> Padam label kalibrasi</label><label><input type="radio" name="q3" value="c"> Hentikan penggunaan, kuarantin dan buat penilaian</label><div class="feedback" id="f3"></div></div>
+<div class="quiz-q"><p>4. Yang manakah contoh master rujukan untuk menyemak vernier caliper?</p><label><input type="radio" name="q4" value="a"> Gauge block</label><label><input type="radio" name="q4" value="b"> Sound level meter</label><label><input type="radio" name="q4" value="c"> Stopwatch</label><div class="feedback" id="f4"></div></div>
+<div class="quiz-q"><p>5. Adakah semua instrumen wajib dikalibrasi setiap 12 bulan?</p><label><input type="radio" name="q5" value="a"> Ya, tanpa pengecualian</label><label><input type="radio" name="q5" value="b"> Tidak, sela ditentukan berdasarkan risiko, penggunaan, sejarah dan keperluan terpakai</label><label><input type="radio" name="q5" value="c"> Tidak perlu kalibrasi langsung</label><div class="feedback" id="f5"></div></div>
+<div class="quiz-q"><p>6. Apakah maklumat penting dalam rekod kalibrasi?</p><label><input type="radio" name="q6" value="a"> Warna kotak alat sahaja</label><label><input type="radio" name="q6" value="b"> Nama pengguna media sosial</label><label><input type="radio" name="q6" value="c"> ID alat, tarikh, nombor sijil, keputusan dan status</label><div class="feedback" id="f6"></div></div>
+<div class="quiz-q"><p>7. Apakah perbezaan calibration dengan adjustment?</p><label><input type="radio" name="q7" value="a"> Kedua-duanya sentiasa sama</label><label><input type="radio" name="q7" value="b"> Calibration menentukan hubungan bacaan dengan rujukan; adjustment mengubah tetapan alat</label><label><input type="radio" name="q7" value="c"> Adjustment hanya menukar label</label><div class="feedback" id="f7"></div></div>
+<div class="quiz-q"><p>8. Jika keputusan kalibrasi di luar toleransi, apakah isu yang perlu dinilai?</p><label><input type="radio" name="q8" value="a"> Kesan terhadap keputusan pengukuran terdahulu</label><label><input type="radio" name="q8" value="b"> Warna meja makmal</label><label><input type="radio" name="q8" value="c"> Jenama komputer pejabat</label><div class="feedback" id="f8"></div></div>
+<button type="button" onclick="checkQuiz()">Semak jawapan</button> <button type="reset" class="secondary" onclick="resetQuiz()">Cuba semula</button>
+<div class="progress"><span id="bar"></span></div><p id="score" aria-live="polite"><b>Skor:</b> Belum dinilai.</p>
+</form></section>
+
+<section class="panel" id="latihan"><h2>Latihan pengukuhan</h2>
+<h3>Aktiviti 1 • Kajian kes</h3>
+<p>Sebuah bengkel kimpalan menggunakan welding ammeter untuk merekod arus bagi memastikan parameter WPS dipatuhi. Semasa pemeriksaan, alat didapati terjatuh dari meja. Label kalibrasi masih menunjukkan tarikh sah selama empat bulan lagi.</p>
+<ol><li>Adakah alat boleh terus digunakan? Berikan alasan.</li><li>Nyatakan sekurang-kurangnya empat tindakan yang perlu diambil.</li><li>Apakah rekod yang perlu dikemas kini?</li><li>Bagaimanakah organisasi menilai kesan terhadap rekod arus kimpalan yang diambil sebelum kejadian?</li></ol>
+<details><summary>Cadangan isi jawapan / semak kendiri</summary><ul><li>Jangan terus digunakan kerana hentakan boleh menjejaskan ketepatan walaupun label masih sah.</li><li>Kuarantin / label jangan guna; maklumkan penyelia; rekod insiden; hantar untuk pemeriksaan atau kalibrasi semula; semak keputusan dan lepaskan selepas diluluskan.</li><li>Kemas kini log alat, rekod kerosakan, sijil baharu, status dan tarikh kalibrasi seterusnya.</li><li>Kenal pasti kerja / komponen terlibat, tempoh penggunaan, keputusan terdahulu dan risiko terhadap penerimaan kimpalan; tentukan pemeriksaan atau ujian semula jika perlu.</li></ul></details>
+<h3>Aktiviti 2 • Padankan instrumen dengan master</h3>
+<p>Pilih master yang paling sesuai bagi setiap instrumen.</p>
+<table><tr><th>Instrumen kerja</th><th>Master rujukan yang sesuai</th></tr><tr><td>Vernier caliper</td><td><select id="m1"><option value="">Pilih</option><option value="a">Gauge block</option><option value="b">Master thermometer</option><option value="c">Dead-weight tester</option></select></td></tr><tr><td>Pressure gauge</td><td><select id="m2"><option value="">Pilih</option><option value="a">Gauge block</option><option value="b">Master thermometer</option><option value="c">Dead-weight tester</option></select></td></tr><tr><td>Thermometer</td><td><select id="m3"><option value="">Pilih</option><option value="a">Gauge block</option><option value="b">Master thermometer</option><option value="c">Dead-weight tester</option></select></td></tr></table>
+<button onclick="matchAnswers()" type="button">Semak padanan</button><p id="matchFeedback" class="feedback"></p>
+<h3>Aktiviti 3 • Tugasan amali berkumpulan</h3>
+<p>Dalam kumpulan 3–4 orang, pilih tiga instrumen di bengkel kimpalan. Bina inventori dan cadangan pelan kawalan kalibrasi.</p>
+<ul><li>Catat nama, ID, pengilang, model, julat dan lokasi alat.</li><li>Semak label dan sijil kalibrasi (jika ada).</li><li>Kenal pasti master yang sesuai dan keperluan kompetensi makmal.</li><li>Cadangkan sela kalibrasi dengan justifikasi berasaskan risiko, penggunaan dan sejarah.</li><li>Sediakan satu contoh rekod / log kalibrasi dan bentangkan dapatan.</li></ul>
+<p><b>Hasil serahan:</b> Inventori instrumen, jadual kalibrasi, salinan / contoh rekod dan pembentangan ringkas.</p>
+</section>
+
+<section class="panel"><h2>Rumusan</h2><ul><li>Kalibrasi membandingkan alat dengan piawai rujukan; ia tidak semestinya melibatkan pelarasan.</li><li>Master instrument mesti sesuai, mempunyai status kalibrasi yang sah dan kebolehkesanan yang didokumenkan.</li><li>Sela kalibrasi ditentukan mengikut keperluan dan risiko, bukan satu tempoh tetap untuk semua alat.</li><li>Alat yang rosak, terjatuh atau menunjukkan bacaan meragukan perlu dikuarantin dan dinilai sebelum digunakan semula.</li><li>Rekod yang lengkap menyokong kualiti, keselamatan, audit dan kebolehkesanan.</li></ul></section>
+
+<section class="panel"><h2>Rujukan untuk pembelajaran lanjut</h2>
+<ul>
+<li>ISO/IEC 17025:2017 — General requirements for the competence of testing and calibration laboratories.</li>
+<li>ISO 10012:2003 — Measurement management systems — Requirements for measurement processes and measuring equipment.</li>
+<li>ISO 9001:2015 — Quality management systems, klausa 7.1.5 (monitoring and measuring resources).</li>
+<li>Jabatan Keselamatan dan Kesihatan Pekerjaan Malaysia (JKKP / DOSH): Akta 514 dan peraturan berkaitan yang berkuat kuasa.</li>
+<li>ILAC P10 — ILAC Policy on Metrological Traceability of Measurement Results.</li>
+</ul>
+<div class="callout"><b>Nota pensyarah:</b> Bahan ini ialah nota pembelajaran. Untuk pelaksanaan sebenar di bengkel, rujuk salinan standard terkini, peraturan Malaysia yang berkuat kuasa, skop akreditasi makmal, spesifikasi pengeluar, prosedur institusi dan kehendak pelanggan. Jangan gunakan contoh tarikh atau sela dalam nota ini sebagai arahan perundangan.</div>
+</section>
+<div class="no-print" style="text-align:center;margin:24px 0"><button onclick="window.print()">Cetak / Simpan sebagai PDF</button> <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Kembali ke atas ↑</button></div>
+</main><footer>Nota pembelajaran • Instrument Calibration Test • Week 7–11<br>Program Teknologi Kimpalan | Diploma Vokasional</footer>
+<script>
+const key={q1:'b',q2:'a',q3:'c',q4:'a',q5:'b',q6:'c',q7:'b',q8:'a'};
+function checkQuiz(){let score=0,total=Object.keys(key).length;for(let q in key){let s=document.querySelector('input[name="'+q+'"]:checked');let f=document.getElementById('f'+q.slice(1));if(!s){f.textContent='Belum dijawab.';f.className='feedback bad'}else if(s.value===key[q]){score++;f.textContent='Betul. Bagus!';f.className='feedback good'}else{f.textContent='Belum tepat. Rujuk semula nota dan cuba fahami konsep.';f.className='feedback bad'}}document.getElementById('score').innerHTML='<b>Skor: '+score+'/'+total+' ('+Math.round(score/total*100)+'%)</b>';document.getElementById('bar').style.width=(score/total*100)+'%'}
+function resetQuiz(){setTimeout(()=>{document.querySelectorAll('.feedback').forEach(x=>{if(x.id.startsWith('f'))x.textContent=''});document.getElementById('score').innerHTML='<b>Skor:</b> Belum dinilai.';document.getElementById('bar').style.width='0%'},0)}
+function matchAnswers(){let a=['m1','m2','m3'].map(x=>document.getElementById(x).value);let n=(a[0]==='a')+(a[1]==='c')+(a[2]==='b');document.getElementById('matchFeedback').textContent='Padanan betul: '+n+'/3. Jawapan: Vernier–Gauge block; Pressure gauge–Dead-weight tester; Thermometer–Master thermometer.';document.getElementById('matchFeedback').className='feedback '+(n===3?'good':'bad')}
+</script></body></html>
